@@ -45,7 +45,10 @@ export class SelectAddressDialogComponent implements OnInit, Dialog<CreateAddres
             province: [this.currentAddress?.province ?? ''],
             postalCode: [this.currentAddress?.postalCode ?? '', Validators.required],
             countryCode: [this.currentAddress?.countryCode ?? '', Validators.required],
-            phoneNumber: [this.currentAddress?.phoneNumber ?? ''],
+            phoneNumber: [
+                this.normalizePhone(this.currentAddress?.phoneNumber),
+                Validators.pattern(/^\+\d{10,15}$/),
+            ],
         });
         this.useExisting = !!this.customerId;
         this.addresses$ = this.customerId
@@ -95,15 +98,26 @@ export class SelectAddressDialogComponent implements OnInit, Dialog<CreateAddres
                     'streetLine2',
                     'city',
                     'province',
-                    'phoneNumber',
                     'postalCode',
                 ]),
+                phoneNumber: this.normalizePhone(this.selectedAddress.phoneNumber),
                 countryCode: this.selectedAddress.country.code,
             });
         }
         if (this.createNew && this.addressForm.valid) {
             const formValue = this.addressForm.value;
-            this.resolveWith(formValue);
+            this.resolveWith({ ...formValue, phoneNumber: this.normalizePhone(formValue.phoneNumber) });
         }
+    }
+
+    private normalizePhone(value: string | null | undefined) {
+        let digits = String(value ?? '').replace(/\D/g, '');
+        if (!digits) {
+            return String(value ?? '').trim().startsWith('+') ? '+' : '';
+        }
+        if (digits.startsWith('8')) {
+            digits = `7${digits.slice(1)}`;
+        }
+        return `+${digits.slice(0, 15)}`;
     }
 }

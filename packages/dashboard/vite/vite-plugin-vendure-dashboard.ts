@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import { PluginOption } from 'vite';
 
 import { PathAdapter } from './types.js';
@@ -298,7 +299,7 @@ export function vendureDashboardPlugin(options: VitePluginVendureDashboardOption
  */
 function getDashboardPackageRoot(): string {
     const fileUrl = import.meta.resolve('@vendure/dashboard');
-    const packagePath = fileUrl.startsWith('file:') ? new URL(fileUrl).pathname : fileUrl;
+    const packagePath = fileUrl.startsWith('file:') ? fileURLToPath(fileUrl) : fileUrl;
     return fixWindowsPath(path.join(packagePath, '../../../'));
 }
 
@@ -308,7 +309,7 @@ function getDashboardPackageRoot(): string {
 export function getNormalizedVendureConfigPath(vendureConfigPath: string | URL): string {
     const stringPath = typeof vendureConfigPath === 'string' ? vendureConfigPath : vendureConfigPath.href;
     if (stringPath.startsWith('file:')) {
-        return fixWindowsPath(new URL(stringPath).pathname);
+        return fixWindowsPath(fileURLToPath(stringPath));
     }
     return fixWindowsPath(stringPath);
 }

@@ -1,0 +1,120 @@
+name: bismitech-catering
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-vendure-dev}
+      POSTGRES_USER: ${DB_USERNAME:-vendure}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-password}
+    volumes:
+      - catering_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-vendure} -d ${DB_NAME:-vendure-dev}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    ports:
+      - "5432:5432"
+
+  vendure-server:
+    image: bismitech-catering-app:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.catering
+    restart: unless-stopped
+    command: npm --prefix packages/dev-server run start:server
+    environment:
+      COMPILED_BACKEND: "1"
+      DB: postgres
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-vendure-dev}
+      DB_USERNAME: ${DB_USERNAME:-vendure}
+      DB_PASSWORD: ${DB_PASSWORD:-password}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-BismiTech Кейтеринг <no-reply@example.ru>}
+      ADMIN_NOTIFICATION_EMAIL: ${ADMIN_NOTIFICATION_EMAIL:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./packages/dev-server/dist-catering:/app/packages/dev-server/dist-catering:ro
+      - ./packages/dev-server/dist:/app/packages/dev-server/dist:ro
+      - catering_test_emails:/app/packages/dev-server/test-emails
+    ports:
+      - "3000:3000"
+
+  vendure-worker:
+    image: bismitech-catering-app:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.catering
+    restart: unless-stopped
+    command: npm --prefix packages/dev-server run start:worker
+    environment:
+      COMPILED_BACKEND: "1"
+      DB: postgres
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-vendure-dev}
+      DB_USERNAME: ${DB_USERNAME:-vendure}
+      DB_PASSWORD: ${DB_PASSWORD:-password}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-BismiTech РљРµР№С‚РµСЂРёРЅРі <no-reply@example.ru>}
+      ADMIN_NOTIFICATION_EMAIL: ${ADMIN_NOTIFICATION_EMAIL:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./packages/dev-server/dist-catering:/app/packages/dev-server/dist-catering:ro
+      - ./packages/dev-server/dist:/app/packages/dev-server/dist:ro
+      - catering_test_emails:/app/packages/dev-server/test-emails
+
+  populate:
+    image: bismitech-catering-app:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.catering
+    profiles: ["tools"]
+    command: npm --prefix packages/dev-server run populate:compiled
+    environment:
+      COMPILED_BACKEND: "1"
+      DB: postgres
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-vendure-dev}
+      DB_USERNAME: ${DB_USERNAME:-vendure}
+      DB_PASSWORD: ${DB_PASSWORD:-password}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  storefront:
+    image: bismitech-catering-app:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.catering
+    restart: unless-stopped
+    command: npm --prefix packages/storefront run dev -- --host 0.0.0.0 --port 5174
+    environment:
+      SHOP_API_PROXY_TARGET: http://vendure-server:3000
+    depends_on:
+      - vendure-server
+    volumes:
+      - ./packages/storefront/src:/app/packages/storefront/src:ro
+    ports:
+      - "5174:5174"
+
+volumes:
+  catering_postgres_data:
+  catering_test_emails:

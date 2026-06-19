@@ -393,3 +393,10 @@ __admin-ui/
 
 # Vendure telemetry installation ID
 .vendure/
+
+# Codex local run logs
+.codex-logs/
+.tools/
+
+# Local catering deployment secrets
+.env.catering

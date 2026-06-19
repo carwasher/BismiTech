@@ -1,0 +1,137 @@
+name: bismitech-catering-prod
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  vendure-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+      target: server
+    restart: unless-stopped
+    command: node packages/dev-server/dist-catering/index.js
+    environment:
+      NODE_ENV: production
+      API_PORT: 3000
+      DB: postgres
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      COOKIE_SECRET: ${COOKIE_SECRET}
+      SUPERADMIN_IDENTIFIER: ${SUPERADMIN_IDENTIFIER}
+      SUPERADMIN_PASSWORD: ${SUPERADMIN_PASSWORD}
+      CORS_ORIGIN: https://${DOMAIN}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_SECURE: ${SMTP_SECURE}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_FROM: ${SMTP_FROM}
+      ADMIN_NOTIFICATION_EMAIL: ${ADMIN_NOTIFICATION_EMAIL}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - vendure_assets:/app/packages/dev-server/assets
+
+  vendure-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+      target: server
+    restart: unless-stopped
+    command: node packages/dev-server/dist-catering/index-worker.js
+    environment:
+      NODE_ENV: production
+      DB: postgres
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      COOKIE_SECRET: ${COOKIE_SECRET}
+      SUPERADMIN_IDENTIFIER: ${SUPERADMIN_IDENTIFIER}
+      SUPERADMIN_PASSWORD: ${SUPERADMIN_PASSWORD}
+      CORS_ORIGIN: https://${DOMAIN}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_SECURE: ${SMTP_SECURE}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_FROM: ${SMTP_FROM}
+      ADMIN_NOTIFICATION_EMAIL: ${ADMIN_NOTIFICATION_EMAIL}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - vendure_assets:/app/packages/dev-server/assets
+
+  populate:
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+      target: tools
+    profiles: ["tools"]
+    command: node -r ts-node/register -r dotenv/config packages/dev-server/populate-dev-server.ts
+    environment:
+      NODE_ENV: production
+      DB: postgres
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      COOKIE_SECRET: ${COOKIE_SECRET}
+      SUPERADMIN_IDENTIFIER: ${SUPERADMIN_IDENTIFIER}
+      SUPERADMIN_PASSWORD: ${SUPERADMIN_PASSWORD}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_SECURE: ${SMTP_SECURE}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_FROM: ${SMTP_FROM}
+      ADMIN_NOTIFICATION_EMAIL: ${ADMIN_NOTIFICATION_EMAIL}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+      target: web
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+      TLS_EMAIL: ${TLS_EMAIL}
+    depends_on:
+      - vendure-server
+    ports:
+      - "80:80"
+      - "443:443"
+      - "127.0.0.1:8081:8081"
+      - "127.0.0.1:8082:8082"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  postgres_data:
+  vendure_assets:
+  caddy_data:
+  caddy_config:

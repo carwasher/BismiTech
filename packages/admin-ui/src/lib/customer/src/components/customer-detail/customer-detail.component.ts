@@ -88,7 +88,7 @@ export class CustomerDetailComponent
             title: '',
             firstName: ['', Validators.required],
             lastName: ['', Validators.required],
-            phoneNumber: '',
+            phoneNumber: ['', Validators.pattern(/^\+\d{10,15}$/)],
             emailAddress: ['', [Validators.required, Validators.email]],
             password: '',
             customFields: this.formBuilder.group(getCustomFieldsDefaults(this.customFields)),
@@ -170,6 +170,17 @@ export class CustomerDetailComponent
         }
     }
 
+    normalizeCustomerPhone() {
+        const control = this.detailForm.get(['customer', 'phoneNumber']);
+        if (!control) {
+            return;
+        }
+        const normalized = this.normalizePhone(String(control.value ?? ''));
+        if (normalized !== control.value) {
+            control.setValue(normalized, { emitEvent: false });
+        }
+    }
+
     addAddress() {
         const addressFormArray = this.detailForm.get('addresses') as UntypedFormArray;
         const newAddress = this.formBuilder.group({
@@ -181,7 +192,7 @@ export class CustomerDetailComponent
             province: '',
             postalCode: '',
             countryCode: ['', Validators.required],
-            phoneNumber: '',
+            phoneNumber: ['', Validators.pattern(/^\+\d{10,15}$/)],
             defaultShippingAddress: false,
             defaultBillingAddress: false,
             customFields: this.formBuilder.group(
@@ -189,6 +200,17 @@ export class CustomerDetailComponent
             ),
         });
         addressFormArray.push(newAddress);
+    }
+
+    private normalizePhone(value: string | null | undefined) {
+        let digits = String(value ?? '').replace(/\D/g, '');
+        if (!digits) {
+            return String(value ?? '').trim().startsWith('+') ? '+' : '';
+        }
+        if (digits.startsWith('8')) {
+            digits = `7${digits.slice(1)}`;
+        }
+        return `+${digits.slice(0, 15)}`;
     }
 
     setOrderItemsPerPage(itemsPerPage: number) {
@@ -216,7 +238,7 @@ export class CustomerDetailComponent
             emailAddress,
             firstName,
             lastName,
-            phoneNumber,
+            phoneNumber: this.normalizePhone(phoneNumber),
             customFields,
         };
         this.dataService.customer.createCustomer(customer, password).subscribe(({ createCustomer }) => {
@@ -267,7 +289,7 @@ export class CustomerDetailComponent
                             emailAddress: formValue.emailAddress,
                             firstName: formValue.firstName,
                             lastName: formValue.lastName,
-                            phoneNumber: formValue.phoneNumber,
+                            phoneNumber: this.normalizePhone(formValue.phoneNumber),
                             customFields,
                         };
                         saveOperations.push(
@@ -290,7 +312,7 @@ export class CustomerDetailComponent
                                     province: address.province,
                                     postalCode: address.postalCode,
                                     countryCode: address.countryCode,
-                                    phoneNumber: address.phoneNumber,
+                                    phoneNumber: this.normalizePhone(address.phoneNumber),
                                     defaultShippingAddress: this.defaultShippingAddressId === address.id,
                                     defaultBillingAddress: this.defaultBillingAddressId === address.id,
                                     customFields: address.customFields,
@@ -472,7 +494,7 @@ export class CustomerDetailComponent
                 title: entity.title ?? null,
                 firstName: entity.firstName,
                 lastName: entity.lastName,
-                phoneNumber: entity.phoneNumber ?? null,
+                phoneNumber: this.normalizePhone(entity.phoneNumber),
                 emailAddress: entity.emailAddress,
                 password: '',
                 customFields: {},
@@ -485,6 +507,7 @@ export class CustomerDetailComponent
                 const { customFields, ...rest } = address as typeof address & { customFields: any };
                 const addressGroup = this.formBuilder.group({
                     ...rest,
+                    phoneNumber: [this.normalizePhone(address.phoneNumber), Validators.pattern(/^\+\d{10,15}$/)],
                     countryCode: address.country.code,
                     customFields: this.formBuilder.group(
                         this.addressCustomFields.reduce(

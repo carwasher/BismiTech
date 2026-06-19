@@ -5,10 +5,14 @@
     "license": "GPL-3.0-or-later",
     "private": true,
     "scripts": {
+        "build:catering": "bun -e \"require('fs').rmSync('dist-catering',{recursive:true,force:true})\" && bun ../../node_modules/typescript/bin/tsc -p tsconfig.catering.json",
         "populate": "node -r ts-node/register -r dotenv/config populate-dev-server.ts",
+        "populate:compiled": "node dist-catering/populate-dev-server.js",
         "dev:server": "node -r ts-node/register -r dotenv/config -r tsconfig-paths/register index.ts",
+        "start:server": "node dist-catering/index.js",
         "dev:server:instrumented": "IS_INSTRUMENTED=true node -r ts-node/register -r dotenv/config -r tsconfig-paths/register -r ./instrumentation.ts index.ts",
         "dev:worker": "node -r ts-node/register -r dotenv/config -r tsconfig-paths/register index-worker.ts",
+        "start:worker": "node dist-catering/index-worker.js",
         "dev:worker:instrumented": "IS_INSTRUMENTED=true node -r ts-node/register -r dotenv/config -r tsconfig-paths/register -r ./instrumentation.ts index-worker.ts",
         "dev": "concurrently npm:dev:server npm:dev:worker",
         "dev:instrumented": "concurrently npm:dev:server:instrumented npm:dev:worker:instrumented",
@@ -23,8 +27,12 @@
         "@vendure/asset-server-plugin": "3.6.4",
         "@vendure/common": "3.6.4",
         "@vendure/core": "3.6.4",
+        "@vendure/dashboard": "3.6.4",
         "@vendure/email-plugin": "3.6.4",
-        "typescript": "5.8.2"
+        "@vendure/graphiql-plugin": "3.6.4",
+        "@vendure/telemetry-plugin": "3.6.4",
+        "dotenv": "^17.2.3",
+        "pg": "^8.16.3"
     },
     "devDependencies": {
         "@vendure/testing": "3.6.4",
@@ -35,6 +43,8 @@
         "dayjs": "^1.11.10",
         "jsdom": "^26.0.0",
         "progress": "^2.0.3",
-        "tsconfig-paths": "^4.2.0"
+        "ts-node": "^10.9.2",
+        "tsconfig-paths": "^4.2.0",
+        "typescript": "5.8.2"
     }
 }

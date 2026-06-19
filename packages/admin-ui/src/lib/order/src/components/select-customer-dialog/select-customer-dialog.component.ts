@@ -37,7 +37,7 @@ export class SelectCustomerDialogComponent implements OnInit, Dialog<SelectCusto
             title: '',
             firstName: ['', Validators.required],
             lastName: ['', Validators.required],
-            phoneNumber: '',
+            phoneNumber: ['', Validators.pattern(/^\+\d{10,15}$/)],
             emailAddress: ['', [Validators.required, Validators.email]],
         });
     }
@@ -75,7 +75,29 @@ export class SelectCustomerDialogComponent implements OnInit, Dialog<SelectCusto
             this.resolveWith({ ...this.selectedCustomer[0], note: this.note });
         } else if (this.createNew && this.customerForm.valid) {
             const formValue = this.customerForm.value;
-            this.resolveWith({ ...formValue, note: this.note });
+            this.resolveWith({ ...formValue, phoneNumber: this.normalizePhone(formValue.phoneNumber), note: this.note });
         }
+    }
+
+    normalizeCustomerPhone() {
+        const control = this.customerForm.get('phoneNumber');
+        if (!control) {
+            return;
+        }
+        const normalized = this.normalizePhone(String(control.value ?? ''));
+        if (normalized !== control.value) {
+            control.setValue(normalized, { emitEvent: false });
+        }
+    }
+
+    private normalizePhone(value: string | null | undefined) {
+        let digits = String(value ?? '').replace(/\D/g, '');
+        if (!digits) {
+            return String(value ?? '').trim().startsWith('+') ? '+' : '';
+        }
+        if (digits.startsWith('8')) {
+            digits = `7${digits.slice(1)}`;
+        }
+        return `+${digits.slice(0, 15)}`;
     }
 }

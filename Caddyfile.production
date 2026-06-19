@@ -1,0 +1,40 @@
+{
+    email {$TLS_EMAIL}
+}
+
+{$DOMAIN} {
+    encode gzip zstd
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        -Server
+    }
+
+    @shop_api path /shop-api*
+    reverse_proxy @shop_api vendure-server:3000
+
+    @assets path /assets*
+    reverse_proxy @assets vendure-server:3000
+
+    @private_paths path /admin* /admin-api* /dashboard* /mailbox*
+    respond @private_paths 404
+
+    root * /srv/storefront
+    try_files {path} /index.html
+    file_server
+}
+
+:8081 {
+    encode gzip zstd
+    reverse_proxy vendure-server:3000
+}
+
+:8082 {
+    encode gzip zstd
+    root * /srv/docs
+    file_server browse
+}

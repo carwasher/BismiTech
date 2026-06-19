@@ -1,5 +1,6 @@
 import { api } from '@/vdb/graphql/api.js';
 import { graphql } from '@/vdb/graphql/graphql.js';
+import { isValidPhone, normalizePhone } from '@/vdb/lib/phone.js';
 import { z, zodResolver } from '@/vdb/lib/zod.js';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -36,7 +37,10 @@ const addressFormSchema = z.object({
     province: z.string().optional(),
     postalCode: z.string().optional(),
     countryCode: z.string().min(1, { message: 'Country is required' }),
-    phoneNumber: z.string().optional(),
+    phoneNumber: z
+        .string()
+        .optional()
+        .refine(value => isValidPhone(value), { message: 'Use international phone format: +79990000000' }),
     defaultShippingAddress: z.boolean(),
     defaultBillingAddress: z.boolean(),
     customFields: z.any().optional(),
@@ -200,7 +204,15 @@ export function CustomerAddressForm<T>({
                         name="phoneNumber"
                         label={<Trans>Phone Number</Trans>}
                         render={({ field }) => (
-                            <Input placeholder="Phone (optional)" {...field} value={field.value || ''} />
+                            <Input
+                                {...field}
+                                value={field.value || ''}
+                                inputMode="tel"
+                                maxLength={16}
+                                pattern="^\+\d{10,15}$"
+                                placeholder="+79990000000"
+                                onChange={event => field.onChange(normalizePhone(event.target.value))}
+                            />
                         )}
                     />
                 </div>

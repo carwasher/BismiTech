@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiki менеджера BismiTech Кейтеринг</title>
+  <link rel="stylesheet" href="assets/wiki.css">
+</head>
+<body>
+  <div class="wiki-shell">
+    <aside class="wiki-sidebar" aria-label="Навигация по wiki">
+      <div class="brand">
+        <div class="brand-mark">BT</div>
+        <div>
+          <span class="brand-title">BismiTech Кейтеринг</span>
+          <span class="brand-subtitle">wiki менеджера</span>
+        </div>
+      </div>
+
+      <input class="search-box" type="search" placeholder="Поиск по разделам" data-search aria-label="Поиск по разделам">
+
+      <nav class="wiki-nav">
+        <div class="nav-group-title">Старт</div>
+        <a href="#start" data-nav-link>Главная</a>
+        <a href="#links" data-nav-link>Рабочие ссылки</a>
+        <a href="#roles" data-nav-link>Роль менеджера</a>
+
+        <div class="nav-group-title">Сайт</div>
+        <a href="#site-overview" data-nav-link>Что видит клиент</a>
+        <a href="#client-order" data-nav-link>Оформление заказа</a>
+        <a href="#cart-validation" data-nav-link>Проверки полей</a>
+        <a href="#requests" data-nav-link>Дегустация и банкет</a>
+
+        <div class="nav-group-title">Админка</div>
+        <a href="#admin-login" data-nav-link>Вход</a>
+        <a href="#orders" data-nav-link>Список заказов</a>
+        <a href="#order-card" data-nav-link>Карточка заказа</a>
+        <a href="#statuses" data-nav-link>Статусы</a>
+        <a href="#cancellations" data-nav-link>Отмены</a>
+        <a href="#deletion-policy" data-nav-link>Удаление и архивирование</a>
+        <a href="#operations" data-nav-link>Операционный раздел</a>
+        <a href="#email" data-nav-link>Email-уведомления</a>
+
+        <div class="nav-group-title">Справочник</div>
+        <a href="#products" data-nav-link>Товары и КБЖУ</a>
+        <a href="#manual-order" data-nav-link>Ручной заказ</a>
+        <a href="#daily" data-nav-link>Ежедневный чек-лист</a>
+        <a href="#troubleshooting" data-nav-link>Типовые ошибки</a>
+        <a href="#gallery" data-nav-link>Галерея скриншотов</a>
+      </nav>
+
+      <div class="sidebar-note">
+        Подсказка: нажмите <code>Ctrl+K</code>, чтобы быстро найти раздел. В HTML-версии скриншоты и анимации встроены прямо в wiki.
+      </div>
+    </aside>
+
+    <main class="wiki-main">
+      <header class="topbar">
+        <button class="mobile-nav-toggle" type="button" data-mobile-toggle>Меню</button>
+        <div class="breadcrumb" data-breadcrumb>Wiki / Главная</div>
+        <div class="top-actions">
+          <a href="../manager-guide/README.md">Markdown</a>
+          <button type="button" data-print>Печать/PDF</button>
+        </div>
+      </header>
+
+      <div class="wiki-content">
+        <section class="wiki-page" id="start">
+          <div class="page-hero">
+            <p class="page-kicker">Стартовая страница</p>
+            <h1>Wiki менеджера по сайту и админ-панели</h1>
+            <p class="lead">Это навигационная версия документации: короткие статьи, быстрые ссылки, реальные скриншоты и анимированные подсказки с курсором поверх интерфейса.</p>
+          </div>
+
+          <div class="quick-grid">
+            <a class="quick-card" href="#client-order"><strong>Принять заказ</strong><span>Как клиент отправляет корзину и что проверять.</span></a>
+            <a class="quick-card" href="#orders"><strong>Найти заказ</strong><span>Список заказов, код, клиент, сумма, доставка.</span></a>
+            <a class="quick-card" href="#operations"><strong>Отчет кухне</strong><span>Дата, порции, заявки, отмены.</span></a>
+            <a class="quick-card" href="#daily"><strong>Чек-лист дня</strong><span>Что делать утром, днем и вечером.</span></a>
+          </div>
+
+          <figure class="screenshot">
+            <img src="../manager-guide/images/01-storefront-home.png" alt="Главная витрина сайта с меню блюд и корзиной">
+            <figcaption>Первый экран сайта: меню, категории блюд, карточки товаров, контакты и корзина.</figcaption>
+          </figure>
+        </section>
+
+        <section class="wiki-page" id="links">
+          <div class="page-hero">
+            <p class="page-kicker">Быстрые ссылки</p>
+            <h1>Рабочие адреса</h1>
+            <p class="lead">Эти ссылки нужны менеджеру каждый день. В рабочей версии адреса могут отличаться от локальных.</p>
+          </div>
+
+          <table>
+            <thead><tr><th>Раздел</th><th>Ссылка</th><th>Для чего нужен</th></tr></thead>
+            <tbody>
+              <tr><td>Витрина</td><td><a href="http://127.0.0.1:5174/">http://127.0.0.1:5174/</a></td><td>Посмотреть сайт глазами клиента.</td></tr>
+              <tr><td>Админ-панель</td><td><a href="http://localhost:3000/admin/">http://localhost:3000/admin/</a></td><td>Заказы, клиенты, товары, настройки.</td></tr>
+              <tr><td>Операционный раздел</td><td><a href="http://localhost:3000/dashboard/catering-operations">/dashboard/catering-operations</a></td><td>Производственный отчет, заявки, отмены.</td></tr>
+              <tr><td>Тестовая почта</td><td><a href="http://localhost:3000/mailbox">http://localhost:3000/mailbox</a></td><td>Локальная проверка email-уведомлений.</td></tr>
+            </tbody>
+          </table>
+
+          <figure class="screenshot">
+            <img src="../manager-guide/images/05-admin-dashboard.png" alt="Дашборд админ-панели">
+            <figcaption>Дашборд после входа в админ-панель.</figcaption>
+          </figure>
+        </section>
+
+        <section class="wiki-page" id="roles">
+          <div class="page-hero">
+            <p class="page-kicker">Ответственность</p>
+            <h1>Что делает менеджер</h1>
+            <p class="lead">Менеджер отвечает за коммуникацию с клиентом и корректное состояние заказа. Технические настройки системы менеджер не меняет.</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="info-card"><h3>Клиент</h3><p>Связаться, уточнить дату, адрес, состав заказа, реквизиты, оплату и доставку.</p></div>
+            <div class="info-card"><h3>Админка</h3><p>Найти заказ, проверить поля, обновить статус, указать отмену при необходимости.</p></div>
+            <div class="info-card"><h3>Производство</h3><p>Передать подтвержденные объемы по дате и блюдам.</p></div>
+          </div>
+
+          <figure class="screenshot">
+            <img src="../manager-guide/images/06-admin-orders.png" alt="Список заказов в админ-панели">
+            <figcaption>Главная рабочая зона менеджера в админке — список заказов.</figcaption>
+          </figure>
+        </section>
+
+        <section class="wiki-page" id="site-overview">
+          <div class="page-hero">
+            <p class="page-kicker">Сайт</p>
+            <h1>Что видит клиент</h1>
+            <p class="lead">Сайт работает как веб-витрина для B2B-обедов и кейтеринга: меню на неделю, услуги, акции, отзывы, доставка/оплата, контакты и корзина.</p>
+          </div>
+
+          <figure class="screenshot">
+            <img src="../manager-guide/images/01-storefront-home.png" alt="Главная витрина сайта">
+            <figcaption>Клиент видит дату меню, поиск, категории, КБЖУ, цену и кнопку добавления в корзину.</figcaption>
+          </figure>
+
+          <table>
+            <thead><tr><th>Блок сайта</th><th>Что делает клиент</th><th>Что должен знать менеджер</th></tr></thead>
+            <tbody>
+              <tr><td>Меню на неделю</td><td>Выбирает блюда по датам.</td><td>Заказ появляется в админке после отправки корзины.</td></tr>
+              <tr><td>Услуги</td><td>Выбирает направление: бизнес-ланчи, комплексные обеды, организация питания, готовая кулинария, кейтеринг.</td><td>Тип услуги сохраняется в заказе.</td></tr>
+              <tr><td>Акции</td><td>Смотрит предложения.</td><td>Применимость акции подтверждается вручную.</td></tr>
+              <tr><td>Контакты</td><td>Пишет или звонит.</td><td>Обращение вне сайта фиксируется менеджером вручную.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="wiki-page" id="client-order">
+          <div class="page-hero">
+            <p class="page-kicker">Сценарий клиента</p>
+            <h1>Оформление заказа на сайте</h1>
+            <p class="lead">Клиент выбирает блюда, открывает корзину, заполняет поля и нажимает кнопку отправки заказа менеджеру.</p>
+          </div>
+
+          <div class="demo-frame demo-cart" aria-label="Анимация оформления заказа">
+            <img src="../manager-guide/images/03-storefront-cart.png" alt="Корзина сайта с формой заказа">
+            <div class="demo-label">Демо: корзина</div>
+            <div class="demo-cursor"></div>
+            <div class="demo-step step-1"><strong>1. Добавить блюдо</strong><span>Клиент выбирает количество и добавляет позицию.</span></div>
+            <div class="demo-step step-2"><strong>2. Открыть корзину</strong><span>Корзина показывает состав и форму.</span></div>
+            <div class="demo-step step-3"><strong>3. Заполнить поля</strong><span>Контакты, реквизиты, тип услуги, регион и адрес.</span></div>
+          </div>
+
+          <ol class="steps">
+            <li>Клиент выбирает дату меню и категорию блюд.</li>
+            <li>Добавляет блюда в корзину.</li>
+            <li>Заполняет контактное лицо, компанию, реквизиты, телефон, email и адрес.</li>
+            <li>Выбирает тип услуги и регион доставки.</li>
+            <li>Отправляет заказ менеджеру.</li>
+            <li>Менеджер видит заказ в админ-панели и связывается с клиентом.</li>
+          </ol>
+        </section>
+
+        <section class="wiki-page" id="cart-validation">
+          <div class="page-hero">
+            <p class="page-kicker">Проверки</p>
+            <h1>Ограничения полей корзины</h1>
+            <p class="lead">Поля защищены от некорректного ввода, XSS-паттернов, SQL-инъекций и подозрительных prompt-injection фраз.</p>
+          </div>
+
+          <figure class="screenshot">
+            <img src="../manager-guide/images/03-storefront-cart.png" alt="Форма корзины с полями заказа">
+            <figcaption>Поля формы проверяются на фронтенде до отправки заказа.</figcaption>
+          </figure>
+
+          <figure class="screenshot">
+            <img src="../technical-audit/storefront-lead-security-check.png" alt="Проверка телефона и ограничения персон в форме заявки">
+            <figcaption>Форма заявки: телефон приводится к международному формату с плюсом, поле персон ограничено 5000.</figcaption>
+          </figure>
+
+          <table>
+            <thead><tr><th>Поле/область</th><th>Ограничение</th></tr></thead>
+            <tbody>
+              <tr><td>Телефон</td><td>Формат <code>+79990000000</code> или другой международный номер. Номер всегда должен начинаться с <code>+</code>; если клиент вводит <code>8...</code>, форма сохраняет это как <code>+8...</code>, без автоматической подстановки <code>7</code>.</td></tr>
+              <tr><td>Email</td><td>Пробелы запрещены, формат проверяется.</td></tr>
+              <tr><td>Контактное лицо</td><td>До 10 слов и 50 символов.</td></tr>
+              <tr><td>Компания</td><td>До 5 слов и 60 символов.</td></tr>
+              <tr><td>Адрес доставки</td><td>До 20 слов и 160 символов.</td></tr>
+              <tr><td>Комментарий</td><td>До 50 слов и 300 символов.</td></tr>
+              <tr><td>Персон в заявке</td><td>От 4 до 5000 персон на витрине; backend дополнительно отклоняет значения больше 5000.</td></tr>
+              <tr><td>Корзина</td><td>До 1 000 000 единиц товара и до 3 000 000 ₽.</td></tr>
+              <tr><td>Безопасность</td><td>Фронтенд и Shop API отсекают XSS-паттерны, SQL-инъекционные фразы, управляющие символы и подозрительные prompt-injection формулировки.</td></tr>
+            </tbody>
+          </table>
+
+          <div class="warning">Если клиент сообщает, что форма не отправляется, сначала проверьте телефон, email, ИНН/КПП и длину комментария.</div>
+        </section>
+
+        <section class="wiki-page" id="requests">
+          <div class="page-hero">
+            <p class="page-kicker">Лиды</p>
+            <h1>Дегустация и банкет</h1>
+            <p class="lead">Заявки на дегустацию и банкет создаются отдельно от корзины. Это лиды, а не готовые заказы с товарами.</p>
+          </div>
+
+          <figure class="screenshot">
+            <img src="../manager-guide/images/08-catering-operations.png" alt="Операционный раздел с заявками на дегустацию и банкет">
+            <figcaption>Отдельные заявки отображаются в операционном разделе.</figcaption>
+          </figure>
+
+          <div class="grid-2">
+            <div class="info-card">
+              <h3>Дегустация</h3>
+              <p>Уточните компанию, контакт, телефон, офис, желаемую дату, количество участников и интересующее направление питания.</p>
+            </div>
+            <div class="info-card">
+              <h3>Банкет</h3>
+              <p>Уточните дату, площадку, гостей, формат, бюджет, необходимость персонала, посуды и сервировки.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="wiki-page" id="admin-login">
+          <div class="page-hero">
+            <p class="page-kicker">Админка</p>
+            <h1>Вход в админ-панель</h1>
+            <p class="lead">Для рабочей версии логин и пароль выдает администратор. Локальный пример <code>superadmin / superadmin</code> используется только в разработке.</p>
+          </div>
+
+          <figure class="screenshot">
+            <img src="../manager-guide/images/04-admin-login.png" alt="Экран входа в админ-панель">
+            <figcaption>Экран входа: имя пользователя, пароль, запомнить меня, кнопка входа.</figcaption>
+          </figure>
+
+          <ol class="steps">
+            <li>Откройте <a href="http://localhost:3000/admin/">админ-панель</a>.</li>
+            <li>Введите логин.</li>
+            <li>Введите пароль.</li>
+            <li>Нажмите <code>Войти</code>.</li>
+          </ol>
+        </section>
+
+        <section class="wiki-page" id="orders">
+          <div class="page-hero">
+            <p class="page-kicker">Заказы</p>
+            <h1>Список заказов</h1>
+            <p class="lead">Список заказов показывает код, клиента, статус, сумму, время размещения и доставку. Это главный экран менеджера.</p>
+          </div>
+
+          <div class="demo-frame demo-orders" aria-label="Анимация работы со списком заказов">
+            <img src="../manager-guide/images/06-admin-orders.png" alt="Список заказов в админ-панели">
+            <div class="demo-label">Демо: список заказов</div>
+            <div class="demo-cursor"></div>
+            <div class="demo-step step-1"><strong>1. Найти код</strong><span>Код заказа нужен для поиска и связи с клиентом.</span></div>
+            <div class="demo-step step-2"><strong>2. Проверить статус</strong><span>Статус показывает, на каком этапе заказ.</span></div>
+            <div class="demo-step step-3"><strong>3. Открыть детали</strong><span>Нажмите код/стрелку, чтобы перейти в карточку.</span></div>
+          </div>
+
+          <table>
+            <thead><tr><th>Колонка</th><th>Что означает</th></tr></thead>
+            <tbody>
+              <tr><td>Код</td><td>Системный номер заказа.</td></tr>
+              <tr><td>Клиент</td><td>Клиент или гость.</td></tr>
+              <tr><td>Статус</td><td>Технический статус Vendure.</td></tr>
+              <tr><td>Всего</td><td>Итоговая сумма заказа.</td></tr>
+              <tr><td>Размещено в</td><td>Точная дата и время создания.</td></tr>
+              <tr><td>Доставка</td><td>Сейчас доставка согласуется менеджером.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="wiki-page" id="order-card">
+          <div class="page-hero">
+            <p class="page-kicker">Карточка</p>
+            <h1>Что проверять в заказе</h1>
+            <p class="lead">В карточке заказа менеджер проверяет состав, клиента, B2B-реквизиты, доставку, суммы и комментарий.</p>
+          </div>
+
+          <figure class="screenshot">
+            <img src="../manager-guide/images/07-admin-order-detail.png" alt="Карточка заказа или черновика">
+            <figcaption>Карточка заказа/черновика. Для реального заказа проверяйте те же области: клиент, адрес, доставка, состав, суммы.</figcaption>
+          </figure>
+
+          <table>
+            <thead><tr><th>Область</th><th>Что проверить</th></tr></thead>
+            <tbody>
+              <tr><td>Состав</td><td>Блюда, количество порций, цена.</td></tr>
+              <tr><td>Клиент</td><td>Контактное лицо, компания, телефон, email.</td></tr>
+              <tr><td>B2B-реквизиты</td><td>Юридическое название, ИНН, КПП, email для документов.</td></tr>
+              <tr><td>Доставка</td><td>Дата, интервал, регион, адрес.</td></tr>
+              <tr><td>Тип услуги</td><td>Меню на неделю, бизнес-ланчи, комплексные обеды, организация питания, готовая кулинария, кейтеринг.</td></tr>
+              <tr><td>Источник</td><td>Сайт, телефон, email, мессенджер или менеджер.</td></tr>
+              <tr><td>Ответственный</td><td>Кто ведет заказ.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="wiki-page" id="statuses">
+          <div class="page-hero">
+            <p class="page-kicker">Процесс</p>
+            <h1>Статусы заказа</h1>
+            <p class="lead">Статусы нужны, чтобы менеджер, производство и бухгалтерия одинаково понимали состояние заказа.</p>
+          </div>
+
+          <figure class="screenshot">
+            <img src="../manager-guide/images/06-admin-orders.png" alt="Статусы заказов в списке">
+            <figcaption>Статусы видны в списке заказов и в карточке заказа.</figcaption>
+          </figure>
+
+          <table>
+            <thead><tr><th>Статус</th><th>Когда ставить</th></tr></thead>
+            <tbody>
+              <tr><td>Новый</td><td>Заказ только пришел.</td></tr>
+              <tr><td>Подтвержден</td><td>Клиент подтвердил дату, состав и условия.</td></tr>
+              <tr><td>Счет выставлен</td><td>Счет отправлен клиенту.</td></tr>
+              <tr><td>Ожидает оплаты</td><td>Счет у клиента, оплаты еще нет.</td></tr>
+              <tr><td>Оплачен</td><td>Оплата подтверждена.</td></tr>
+              <tr><td>Готовится</td><td>Заказ передан в производство.</td></tr>
+              <tr><td>Доставляется</td><td>Заказ передан в доставку.</td></tr>
+              <tr><td>Выполнен</td><td>Клиент получил заказ.</td></tr>
+              <tr><td>Отменен</td><td>Заказ отменен с причиной.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="wiki-page" id="cancellations">
+          <div class="page-hero">
+            <p class="page-kicker">Отмены</p>
+            <h1>Причины отмен</h1>
+            <p class="lead">Причина отмены влияет на аналитику. Отмененные заказы исключаются из выручки.</p>
+          </div>
+
+          <figure class="screenshot">
+            <img src="../manager-guide/images/08-catering-operations.png" alt="Аналитика отмен в операционном разделе">
+            <figcaption>Операционный раздел показывает количество отмен и причины.</figcaption>
+          </figure>
+
+          <table>
+            <thead><tr><th>Причина</th><th>Когда использовать</th></tr></thead>
+            <tbody>
+              <tr><td>По запросу клиента</td><td>Клиент сам отказался.</td></tr>
+              <tr><td>Нет оплаты</td><td>Клиент не оплатил в срок.</td></tr>
+              <tr><td>Доставка невозможна</td><td>Невозможно доставить по адресу, времени или региону.</td></tr>
+              <tr><td>Дубликат</td><td>Повтор того же заказа.</td></tr>
+              <tr><td>Невозможно выполнить заказ</td><td>Нет производственной возможности выполнить заказ.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="wiki-page" id="deletion-policy">
+          <div class="page-hero">
+            <p class="page-kicker">Удаление и архивирование</p>
+            <h1>Где искать кнопку удаления</h1>
+            <p class="lead">В админ-панели удаление есть для справочников и медиафайлов, но оно спрятано в контекстных действиях. Размещенные клиентские заказы не удаляются физически: их нужно отменять с причиной, чтобы не ломать аналитику, выручку и историю действий.</p>
+          </div>
+
+          <div class="info-grid two-columns">
+            <div class="info-card">
+              <h3>Товары</h3>
+              <p>Откройте <code>Каталог → Товары</code>, отметьте один или несколько товаров галочкой, нажмите <code>С выбранным...</code> и выберите <code>Удалить</code>. В том же меню есть удаление из канала.</p>
+            </div>
+            <div class="info-card">
+              <h3>Медиафайлы</h3>
+              <p>Откройте <code>Каталог → Медиафайлы</code>, кликните по изображению. Справа появится панель выбранного файла с кнопкой <code>Удалить</code>.</p>
+            </div>
+            <div class="info-card">
+              <h3>Роли и настройки</h3>
+              <p>В списках настроек, например <code>Система → Роли</code>, удаление работает через выбор строки и меню <code>С выбранным...</code>.</p>
+            </div>
+            <div class="info-card">
+              <h3>Клиенты</h3>
+              <p>Откройте <code>Клиенты → Клиенты</code>, отметьте строку и используйте меню <code>С выбранным...</code>. Dashboard подключен к мутации <code>deleteCustomers</code>.</p>
+            </div>
+            <div class="info-card">
+              <h3>Группы клиентов</h3>
+              <p>Откройте <code>Клиенты → Группы клиентов</code>. Если в списке есть группы, удаление доступно через bulk-действие выбранных строк и мутацию <code>deleteCustomerGroups</code>.</p>
+            </div>
+            <div class="info-card">
+              <h3>Промо-акции</h3>
+              <p>Откройте <code>Маркетинг → Промо-акции</code>. Удаление подключено через bulk-действие и мутацию <code>deletePromotions</code>; в пустом списке меню не отображается.</p>
+            </div>
+            <div class="info-card">
+              <h3>Теги и коллекции</h3>
+              <p>В разделах <code>Каталог → Теги</code> и <code>Каталог → Коллекции</code> выберите строку, нажмите <code>С выбранным...</code> и выберите <code>Удалить</code>.</p>
+            </div>
+            <div class="info-card">
+              <h3>Заказы</h3>
+              <p>Черновики заказов удаляются через <code>deleteDraftOrder</code>. Размещенные заказы клиентов не удаляются физически: если заказ сорвался, переведите его в отмену и укажите причину.</p>
+            </div>
+          </div>
+
+          <figure class="screenshot">
+            <img src="../technical-audit/admin-products-delete-dom-check-2.png" alt="Удаление товара через меню С выбранным">
+            <figcaption>Товары: после выбора строки меню <code>С выбранным...</code> показывает действие <code>Удалить</code>.</figcaption>
+          </figure>
+
+          <figure class="screenshot">
+            <img src="../technical-audit/admin-assets-after-click.png" alt="Удаление медиафайла из правой панели">
+            <figcaption>Медиафайлы: после клика по картинке справа появляется панель с кнопкой <code>Удалить</code>.</figcaption>
+          </figure>
+
+          <figure class="screenshot">
+            <img src="../technical-audit/admin-roles-delete-check.png" alt="Удаление роли через меню выбранных строк">
+            <figcaption>Роли: удаление находится в меню выбранных строк.</figcaption>
+          </figure>
+
+          <figure class="screenshot">
+            <img src="../technical-audit/admin-delete-facets.png" alt="Удаление тега через меню С выбранным">
+            <figcaption>Теги: меню выбранных строк содержит действие <code>Удалить</code>.</figcaption>
+          </figure>
+
+          <figure class="screenshot">
+            <img src="../technical-audit/admin-delete-collections.png" alt="Удаление коллекции через меню С выбранным">
+            <figcaption>Коллекции: удаление доступно в bulk-меню выбранных строк.</figcaption>
+          </figure>
+        </section>
+
+        <section class="wiki-page" id="operations">
+          <div class="page-hero">
+            <p class="page-kicker">Операции</p>
+            <h1>Производственный отчет и заявки</h1>
+            <p class="lead">Операционный раздел показывает производство по дате, заявки на дегустацию/банкет и аналитику отмен.</p>
+          </div>
+
+          <div class="demo-frame demo-operations" aria-label="Анимация операционного раздела">
+            <img src="../manager-guide/images/08-catering-operations.png" alt="Операционный раздел кейтеринга">
+            <div class="demo-label">Демо: операции</div>
+            <div class="demo-cursor"></div>
+            <div class="demo-step step-1"><strong>1. Выбрать дату</strong><span>Дата отчета определяет производство.</span></div>
+            <div class="demo-step step-2"><strong>2. Проверить отчет</strong><span>Сколько порций какого блюда готовить.</span></div>
+            <div class="demo-step step-3"><strong>3. Разобрать заявки</strong><span>Дегустации и банкеты обрабатываются отдельно.</span></div>
+          </div>
+
+          <ol class="steps">
+            <li>Откройте <a href="http://localhost:3000/dashboard/catering-operations">операционный раздел</a>.</li>
+            <li>Выберите дату доставки.</li>
+            <li>Нажмите <code>Обновить</code>.</li>
+            <li>Проверьте производственный отчет.</li>
+            <li>Передайте количество порций кухне.</li>
+            <li>Обработайте новые заявки на дегустацию и банкет.</li>
+          </ol>
+        </section>
+
+        <section class="wiki-page" id="email">
+          <div class="page-hero">
+            <p class="page-kicker">Уведомления</p>
+            <h1>Email-уведомления</h1>
+            <p class="lead">В локальной версии письма видны в mailbox. В рабочей версии при настроенном SMTP письма уходят на реальный email для уведомлений.</p>
+          </div>
+
+          <figure class="screenshot">
+            <img src="../manager-guide/images/09-mailbox.png" alt="Vendure Dev Mailbox">
+            <figcaption>Локальный mailbox показывает письма о новых заказах и заявках.</figcaption>
+          </figure>
+
+          <table>
+            <thead><tr><th>Событие</th><th>Что приходит</th></tr></thead>
+            <tbody>
+              <tr><td>Новый заказ</td><td>Письмо на email для уведомлений.</td></tr>
+              <tr><td>Новая дегустация</td><td>Письмо с данными заявки.</td></tr>
+              <tr><td>Новая банкетная заявка</td><td>Письмо с данными заявки.</td></tr>
+            </tbody>
+          </table>
+
+          <div class="success">Практически лучше использовать рабочую почту вида <code>orders@company.ru</code>, а не личную почту конкретного менеджера.</div>
+        </section>
+
+        <section class="wiki-page" id="products">
+          <div class="page-hero">
+            <p class="page-kicker">Каталог</p>
+            <h1>Товары и КБЖУ</h1>
+            <p class="lead">Карточки блюд должны содержать вес порции и КБЖУ на 100 г и на порцию. Менеджер не меняет эти данные без подтверждения.</p>
+          </div>
+
+          <figure class="screenshot">
+            <img src="../manager-guide/images/02-storefront-menu.png" alt="Карточки блюд с КБЖУ">
+            <figcaption>На витрине клиент видит вес, калории и БЖУ.</figcaption>
+          </figure>
+
+          <table>
+            <thead><tr><th>Поле</th><th>Зачем нужно</th></tr></thead>
+            <tbody>
+              <tr><td>Вес порции</td><td>Понимание объема одной порции.</td></tr>
+              <tr><td>Ккал на 100 г</td><td>Пищевая ценность для сравнения блюд.</td></tr>
+              <tr><td>Белки/жиры/углеводы на 100 г</td><td>БЖУ для клиентов, которые считают рацион.</td></tr>
+              <tr><td>Ккал и БЖУ на порцию</td><td>Фактическая ценность одной порции.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="wiki-page" id="manual-order">
+          <div class="page-hero">
+            <p class="page-kicker">Ручной сценарий</p>
+            <h1>Заказ по телефону или мессенджеру</h1>
+            <p class="lead">Если клиент обратился не через сайт, менеджер собирает данные и создает заказ вручную.</p>
+          </div>
+
+          <figure class="screenshot">
+            <img src="../manager-guide/images/07-admin-order-detail.png" alt="Черновик заказа в админ-панели">
+            <figcaption>Черновик заказа используется для ручного сценария.</figcaption>
+          </figure>
+
+          <ol class="steps">
+            <li>Создайте черновик заказа.</li>
+            <li>Выберите или создайте клиента.</li>
+            <li>Заполните телефон, email, компанию и реквизиты.</li>
+            <li>Укажите дату, интервал, регион и адрес доставки.</li>
+            <li>Добавьте блюда и количество.</li>
+            <li>Укажите источник заказа: телефон, email, мессенджер или менеджер.</li>
+            <li>Назначьте ответственного менеджера.</li>
+          </ol>
+        </section>
+
+        <section class="wiki-page" id="daily">
+          <div class="page-hero">
+            <p class="page-kicker">Ритм работы</p>
+            <h1>Ежедневный чек-лист</h1>
+            <p class="lead">Используйте этот список как рабочий порядок дня.</p>
+          </div>
+
+          <figure class="screenshot">
+            <img src="../manager-guide/images/05-admin-dashboard.png" alt="Дашборд для ежедневной проверки">
+            <figcaption>Утром начинайте с дашборда и списка заказов.</figcaption>
+          </figure>
+
+          <div class="grid-3">
+            <div class="info-card">
+              <h3>Утром</h3>
+              <p>Проверить новые заказы, заказы на сегодня, неоплаченные заказы, производственный отчет и заявки.</p>
+            </div>
+            <div class="info-card">
+              <h3>Днем</h3>
+              <p>Связываться с клиентами, обновлять статусы, фиксировать отмены, передавать заказы в производство.</p>
+            </div>
+            <div class="info-card">
+              <h3>Вечером</h3>
+              <p>Закрыть выполненные заказы, проверить зависшие статусы, подготовить завтрашний отчет.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="wiki-page" id="troubleshooting">
+          <div class="page-hero">
+            <p class="page-kicker">Поддержка</p>
+            <h1>Типовые ошибки</h1>
+            <p class="lead">Что делать менеджеру до передачи проблемы техническому администратору.</p>
+          </div>
+
+          <figure class="screenshot">
+            <img src="../manager-guide/images/03-storefront-cart.png" alt="Форма корзины для диагностики ошибок">
+            <figcaption>Чаще всего ошибки отправки связаны с полями формы, составом корзины или заказом, который уже изменился.</figcaption>
+          </figure>
+
+          <table>
+            <thead><tr><th>Ситуация</th><th>Действие</th></tr></thead>
+            <tbody>
+              <tr><td>Заказа нет в админке</td><td>Проверить время, email, телефон, mailbox и короткий номер заказа.</td></tr>
+              <tr><td>Неверные реквизиты</td><td>Попросить клиента прислать корректные ИНН/КПП и юридическое название.</td></tr>
+              <tr><td>Ошибка <code>ORDER_MODIFICATION_ERROR</code></td><td>Не отправлять много раз подряд. Зафиксировать время, клиента, корзину и передать администратору.</td></tr>
+              <tr><td>Письмо не пришло</td><td>Проверить email для уведомлений, SMTP и локальный mailbox.</td></tr>
+              <tr><td>Пустой производственный отчет</td><td>Проверить дату отчета и статусы заказов.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="wiki-page" id="gallery">
+          <div class="page-hero">
+            <p class="page-kicker">Скриншоты</p>
+            <h1>Галерея интерфейсов</h1>
+            <p class="lead">Все изображения ниже являются реальными скриншотами текущей локальной версии сайта и админ-панели.</p>
+          </div>
+
+          <div class="gallery-grid">
+            <a href="../manager-guide/images/01-storefront-home.png"><img src="../manager-guide/images/01-storefront-home.png" alt="Витрина"><span>Витрина сайта</span></a>
+            <a href="../manager-guide/images/02-storefront-menu.png"><img src="../manager-guide/images/02-storefront-menu.png" alt="Меню"><span>Меню и блюда</span></a>
+            <a href="../manager-guide/images/03-storefront-cart.png"><img src="../manager-guide/images/03-storefront-cart.png" alt="Корзина"><span>Корзина</span></a>
+            <a href="../manager-guide/images/04-admin-login.png"><img src="../manager-guide/images/04-admin-login.png" alt="Вход"><span>Вход в админку</span></a>
+            <a href="../manager-guide/images/05-admin-dashboard.png"><img src="../manager-guide/images/05-admin-dashboard.png" alt="Дашборд"><span>Дашборд</span></a>
+            <a href="../manager-guide/images/06-admin-orders.png"><img src="../manager-guide/images/06-admin-orders.png" alt="Заказы"><span>Список заказов</span></a>
+            <a href="../manager-guide/images/07-admin-order-detail.png"><img src="../manager-guide/images/07-admin-order-detail.png" alt="Карточка заказа"><span>Карточка заказа</span></a>
+            <a href="../manager-guide/images/08-catering-operations.png"><img src="../manager-guide/images/08-catering-operations.png" alt="Операции"><span>Операционный раздел</span></a>
+            <a href="../manager-guide/images/09-mailbox.png"><img src="../manager-guide/images/09-mailbox.png" alt="Mailbox"><span>Тестовая почта</span></a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

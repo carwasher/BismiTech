@@ -19,7 +19,7 @@ export const WIDGET_ID = 'latest-orders-widget';
 
 export function LatestOrdersWidget() {
     const { t } = useLingui();
-    const { formatRelativeDate } = useLocalFormat();
+    const { formatDate } = useLocalFormat();
     const { dateRange } = useWidgetFilters();
     const { setTableSettings, settings } = useUserSettings();
     const tableSettings = settings.tableSettings?.[WIDGET_ID];
@@ -108,8 +108,15 @@ export function LatestOrdersWidget() {
                         header: t`Placed At`,
                         cell: ({ row }) => {
                             return (
-                                <span className="capitalize">
-                                    {formatRelativeDate(row.original.orderPlacedAt ?? new Date())}
+                                <span>
+                                    {formatDate(row.original.orderPlacedAt ?? new Date(), {
+                                        day: '2-digit',
+                                        month: '2-digit',
+                                        year: 'numeric',
+                                        hour: '2-digit',
+                                        minute: '2-digit',
+                                        hour12: false,
+                                    })}
                                 </span>
                             );
                         },

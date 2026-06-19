@@ -27,6 +27,7 @@ import {
 import { detailPageRouteLoader } from '@/vdb/framework/page/detail-page-route-loader.js';
 import { useDetailPage } from '@/vdb/framework/page/use-detail-page.js';
 import { api } from '@/vdb/graphql/api.js';
+import { normalizePhone } from '@/vdb/lib/phone.js';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
@@ -192,7 +193,17 @@ function CustomerDetailPage() {
                             control={form.control}
                             name="phoneNumber"
                             label={<Trans>Phone number</Trans>}
-                            render={({ field }) => <Input {...field} />}
+                            render={({ field }) => (
+                                <Input
+                                    {...field}
+                                    value={field.value || ''}
+                                    inputMode="tel"
+                                    maxLength={16}
+                                    pattern="^\+\d{10,15}$"
+                                    placeholder="+79990000000"
+                                    onChange={event => field.onChange(normalizePhone(event.target.value))}
+                                />
+                            )}
                         />
                     </DetailFormGrid>
                 </PageBlock>

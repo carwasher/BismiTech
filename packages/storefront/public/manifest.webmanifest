@@ -1,0 +1,10 @@
+{
+  "name": "BismiTech Кейтеринг",
+  "short_name": "BismiTech",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbfaf5",
+  "theme_color": "#0f5132",
+  "lang": "ru",
+  "orientation": "portrait-primary"
+}

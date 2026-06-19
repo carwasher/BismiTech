@@ -109,7 +109,16 @@
                         for="phoneNumber"
                         [readOnlyToggle]="!(isNew$ | async)"
                     >
-                        <input id="phoneNumber" type="text" formControlName="phoneNumber" />
+                        <input
+                            id="phoneNumber"
+                            type="tel"
+                            inputmode="tel"
+                            maxlength="16"
+                            pattern="\+\d{10,15}"
+                            placeholder="+79990000000"
+                            formControlName="phoneNumber"
+                            (input)="normalizeCustomerPhone()"
+                        />
                     </vdr-form-field>
                     <vdr-form-field
                         [label]="'customer.password' | translate"

@@ -333,7 +333,7 @@ export function NavMain({ items }: Readonly<{ items: Array<NavMenuSection | NavM
             {/* Bottom sections - will be pushed to the bottom by CSS */}
             {bottomSections.length ? (
                 <SidebarGroup className="mt-auto">
-                    <SidebarGroupLabel>Administration</SidebarGroupLabel>
+                    <SidebarGroupLabel>Администрирование</SidebarGroupLabel>
                     <SidebarMenu>
                         {bottomSections.map(item =>
                             renderSection(

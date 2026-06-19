@@ -59,6 +59,58 @@ Visit our [Getting Started guide](https://docs.vendure.io/guides/getting-started
 
 Questions? Join [our Discord](https://www.vendure.io/community) for support and discussions.
 
+## BismiTech Catering local stack
+
+This fork contains the BismiTech catering storefront, Vendure backend, admin UI,
+dashboard, PostgreSQL, local mailbox, and manager wiki.
+
+Build the compiled catering backend before starting Docker:
+
+```sh
+bun run --cwd packages/dev-server build:catering
+docker compose --env-file .env.catering -f docker-compose.catering.yml up -d
+```
+
+Local URLs:
+
+- Storefront: `http://127.0.0.1:5174/`
+- Vendure Admin UI: `http://localhost:3000/admin/`
+- Dashboard: `http://localhost:3000/dashboard/`
+- Local mailbox: `http://localhost:3000/mailbox`
+- Manager wiki: `docs/manager-wiki/index.html`
+
+Run the smoke/security check after changes:
+
+```sh
+bun run smoke:catering
+```
+
+The smoke test checks health, storefront, admin UI, dashboard, mailbox, Shop API,
+admin login, catering operations, and negative input cases for phone format, XSS
+payloads, and the `5000` person limit.
+
+Current form/security rules:
+
+- request phone numbers are stored only in international `+...` format;
+- typing `8...` in the storefront becomes `+8...`, not `+7...`;
+- catering request person count is capped at `5000`;
+- text fields are length/word limited and sanitized on both storefront and
+  Shop API entry;
+- GraphQL variables and TypeORM repositories are used for storefront-backend
+  writes; no raw SQL interpolation is used;
+- email templates use escaped Handlebars `{{ ... }}` bindings, not raw
+  `{{{ ... }}}` bindings.
+
+Admin deletion policy:
+
+- customers, customer groups, promotions, facets/tags, collections, products,
+  assets, roles, and similar dictionaries use Vendure delete mutations and
+  bulk-delete actions;
+- draft orders can be deleted through Vendure `deleteDraftOrder`;
+- placed customer orders are not physically deleted by the standard Vendure API:
+  they must be cancelled with a reason so analytics, revenue exclusion, and
+  order history remain consistent.
+
 ## Contribution
 
 Contributions are welcome: bugs, features, or docs. Our **[Contribution Guide](./CONTRIBUTING.md)** covers everything from setting up your development environment to submitting your first pull request.

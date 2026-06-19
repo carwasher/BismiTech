@@ -3,12 +3,12 @@ import { LanguageCode, Permission } from '@vendure/common/lib/generated-types';
 import { InitialData } from '../../src/data-import';
 
 export const initialData: InitialData = {
-    defaultLanguage: LanguageCode.en,
+    defaultLanguage: LanguageCode.ru,
     defaultZone: 'Europe',
     roles: [
         {
             code: 'administrator',
-            description: 'Administrator',
+            description: 'Администратор',
             permissions: [
                 Permission.CreateCatalog,
                 Permission.ReadCatalog,
@@ -38,7 +38,7 @@ export const initialData: InitialData = {
         },
         {
             code: 'order-manager',
-            description: 'Order manager',
+            description: 'Менеджер заказов',
             permissions: [
                 Permission.CreateOrder,
                 Permission.ReadOrder,
@@ -54,7 +54,7 @@ export const initialData: InitialData = {
         },
         {
             code: 'inventory-manager',
-            description: 'Inventory manager',
+            description: 'Менеджер каталога',
             permissions: [
                 Permission.CreateCatalog,
                 Permission.ReadCatalog,
@@ -69,17 +69,16 @@ export const initialData: InitialData = {
         },
     ],
     taxRates: [
-        { name: 'Standard Tax', percentage: 20 },
-        { name: 'Reduced Tax', percentage: 10 },
-        { name: 'Zero Tax', percentage: 0 },
+        { name: 'НДС 22%', percentage: 22 },
+        { name: 'НДС 10%', percentage: 10 },
+        { name: 'Без НДС', percentage: 0 },
     ],
     shippingMethods: [
-        { name: 'Standard Shipping', price: 500 },
-        { name: 'Express Shipping', price: 1000 },
+        { name: 'Доставка по согласованию с менеджером', price: 0 },
     ],
     paymentMethods: [
         {
-            name: 'Standard Payment',
+            name: 'Оплата по счету',
             handler: {
                 code: 'dummy-payment-handler',
                 arguments: [{ name: 'automaticSettle', value: 'false' }],
@@ -88,82 +87,78 @@ export const initialData: InitialData = {
     ],
     collections: [
         {
-            name: 'Electronics',
+            name: 'Горячие обеды',
+            description: 'Ежедневные блюда для корпоративного питания',
+            slug: 'goryachie-obedy',
             filters: [
                 {
                     code: 'facet-value-filter',
-                    args: { facetValueNames: ['Electronics'], containsAny: false },
+                    args: { facetValueNames: ['Горячие обеды'], containsAny: false },
                 },
             ],
             assetPaths: ['jakob-owens-274337-unsplash.jpg'],
         },
         {
-            name: 'Computers',
+            name: 'Первые блюда',
+            description: 'Супы для офисных обедов',
+            slug: 'pervye-blyuda',
             filters: [
-                { code: 'facet-value-filter', args: { facetValueNames: ['Computers'], containsAny: false } },
+                { code: 'facet-value-filter', args: { facetValueNames: ['Первые блюда'], containsAny: false } },
             ],
-            parentName: 'Electronics',
+            parentName: 'Горячие обеды',
             assetPaths: ['alexandru-acea-686569-unsplash.jpg'],
         },
         {
-            name: 'Camera & Photo',
+            name: 'Вторые блюда',
+            description: 'Основные горячие блюда с гарниром',
+            slug: 'vtorye-blyuda',
             filters: [
-                { code: 'facet-value-filter', args: { facetValueNames: ['Photo'], containsAny: false } },
+                { code: 'facet-value-filter', args: { facetValueNames: ['Вторые блюда'], containsAny: false } },
             ],
-            parentName: 'Electronics',
+            parentName: 'Горячие обеды',
             assetPaths: ['eniko-kis-663725-unsplash.jpg'],
         },
         {
-            name: 'Home & Garden',
+            name: 'Салаты и закуски',
+            description: 'Салаты, овощные закуски и холодные блюда',
+            slug: 'salaty-i-zakuski',
             filters: [
                 {
                     code: 'facet-value-filter',
-                    args: { facetValueNames: ['Home & Garden'], containsAny: false },
+                    args: { facetValueNames: ['Салаты и закуски'], containsAny: false },
                 },
             ],
             assetPaths: ['paul-weaver-1120584-unsplash.jpg'],
         },
         {
-            name: 'Furniture',
+            name: 'Комплексные обеды',
+            description: 'Готовые наборы для B2B-заказов',
+            slug: 'kompleksnye-obedy',
             filters: [
-                { code: 'facet-value-filter', args: { facetValueNames: ['Furniture'], containsAny: false } },
+                { code: 'facet-value-filter', args: { facetValueNames: ['Комплексные обеды'], containsAny: false } },
             ],
-            parentName: 'Home & Garden',
             assetPaths: ['nathan-fertig-249917-unsplash.jpg'],
         },
         {
-            name: 'Plants',
+            name: 'Банкеты',
+            description: 'Блюда для фуршетов, банкетов и мероприятий',
+            slug: 'bankety',
             filters: [
-                { code: 'facet-value-filter', args: { facetValueNames: ['Plants'], containsAny: false } },
+                { code: 'facet-value-filter', args: { facetValueNames: ['Банкеты'], containsAny: false } },
             ],
-            parentName: 'Home & Garden',
             assetPaths: ['alex-rodriguez-santibanez-200278-unsplash.jpg'],
         },
         {
-            name: 'Sports & Outdoor',
+            name: 'Напитки и десерты',
+            description: 'Напитки, выпечка и десерты к обедам',
+            slug: 'napitki-i-deserty',
             filters: [
                 {
                     code: 'facet-value-filter',
-                    args: { facetValueNames: ['Sports & Outdoor'], containsAny: false },
+                    args: { facetValueNames: ['Напитки и десерты'], containsAny: false },
                 },
             ],
             assetPaths: ['michael-guite-571169-unsplash.jpg'],
-        },
-        {
-            name: 'Equipment',
-            filters: [
-                { code: 'facet-value-filter', args: { facetValueNames: ['Equipment'], containsAny: false } },
-            ],
-            parentName: 'Sports & Outdoor',
-            assetPaths: ['neonbrand-428982-unsplash.jpg'],
-        },
-        {
-            name: 'Footwear',
-            filters: [
-                { code: 'facet-value-filter', args: { facetValueNames: ['Footwear'], containsAny: false } },
-            ],
-            parentName: 'Sports & Outdoor',
-            assetPaths: ['thomas-serer-420833-unsplash.jpg'],
         },
     ],
     countries: [

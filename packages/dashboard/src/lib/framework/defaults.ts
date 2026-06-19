@@ -170,20 +170,6 @@ export function registerDefaults() {
                 order: 100,
                 items: [
                     {
-                        id: 'sellers',
-                        title: /* i18n*/ 'Sellers',
-                        url: '/sellers',
-                        order: 100,
-                        requiresPermission: ['ReadSeller'],
-                    },
-                    {
-                        id: 'channels',
-                        title: /* i18n*/ 'Channels',
-                        url: '/channels',
-                        order: 200,
-                        requiresPermission: ['ReadChannel'],
-                    },
-                    {
                         id: 'stock-locations',
                         title: /* i18n*/ 'Stock Locations',
                         url: '/stock-locations',

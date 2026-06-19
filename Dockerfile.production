@@ -1,0 +1,65 @@
+FROM oven/bun:1.3.14 AS deps
+
+WORKDIR /app
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 make g++ \
+    && rm -rf /var/lib/apt/lists/*
+COPY package.json bun.lock bunfig.toml tsconfig.json ./
+COPY packages ./packages
+RUN bun install --frozen-lockfile --network-concurrency=4
+
+FROM deps AS backend-build
+
+WORKDIR /app/packages/dev-server
+RUN bun run build:catering
+
+FROM deps AS storefront-build
+
+WORKDIR /app/packages/storefront
+RUN bun run build
+
+FROM oven/bun:1.3.14 AS production-deps
+
+WORKDIR /app
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 make g++ \
+    && rm -rf /var/lib/apt/lists/*
+COPY package.json bun.lock bunfig.toml tsconfig.json ./
+COPY packages ./packages
+RUN bun install --frozen-lockfile --production --network-concurrency=4
+
+FROM node:22-bookworm-slim AS server
+
+ENV NODE_ENV=production
+ENV COMPILED_BACKEND=1
+WORKDIR /app
+
+COPY --from=production-deps --chown=node:node /app/node_modules ./node_modules
+COPY --from=backend-build --chown=node:node /app/packages/dev-server/dist-catering ./packages/dev-server/dist-catering
+COPY --from=backend-build --chown=node:node /app/packages/dev-server/dist ./packages/dev-server/dist
+COPY --from=deps --chown=node:node /app/packages/dev-server/package.json ./packages/dev-server/package.json
+COPY --from=deps --chown=node:node /app/packages/dev-server/assets ./packages/dev-server/assets
+COPY --from=deps --chown=node:node /app/packages/admin-ui-plugin/lib/admin-ui/browser ./packages/admin-ui-plugin/lib/admin-ui/browser
+COPY --from=deps --chown=node:node /app/packages/email-plugin/templates ./packages/email-plugin/templates
+RUN mkdir -p /app/packages/dev-server/test-emails \
+    && chown -R node:node /app
+
+USER node
+
+EXPOSE 3000
+
+FROM node:22-bookworm-slim AS tools
+
+ENV NODE_ENV=production
+WORKDIR /app
+
+COPY --from=deps /app/package.json /app/bun.lock /app/tsconfig.json ./
+COPY --from=deps /app/node_modules ./node_modules
+COPY --from=deps /app/packages ./packages
+
+FROM caddy:2-alpine AS web
+
+COPY Caddyfile.production /etc/caddy/Caddyfile
+COPY --from=storefront-build /app/packages/storefront/dist /srv/storefront
+COPY docs/manager-wiki /srv/docs/manager-wiki
+COPY docs/manager-guide /srv/docs/manager-guide

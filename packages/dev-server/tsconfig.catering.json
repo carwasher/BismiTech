@@ -1,0 +1,27 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist-catering",
+    "rootDir": ".",
+    "sourceMap": false,
+    "declaration": false,
+    "declarationMap": false
+  },
+  "include": [
+    "index.ts",
+    "index-worker.ts",
+    "dev-config.ts",
+    "catering-email-handlers.ts",
+    "catering-operations/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "test-plugins",
+    "example-plugins",
+    "load-testing",
+    "catering-operations/dashboard",
+    "e2e",
+    "migrations",
+    "**/*.spec.ts"
+  ]
+}

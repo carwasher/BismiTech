@@ -194,20 +194,6 @@ export class BaseNavComponent implements OnInit, OnDestroy {
                 collapsedByDefault: true,
                 items: [
                     {
-                        requiresPermission: allow(Permission.ReadSeller),
-                        id: 'sellers',
-                        label: _('nav.sellers'),
-                        routerLink: ['/settings', 'sellers'],
-                        icon: 'store',
-                    },
-                    {
-                        requiresPermission: allow(Permission.ReadChannel),
-                        id: 'channels',
-                        label: _('nav.channels'),
-                        routerLink: ['/settings', 'channels'],
-                        icon: 'layers',
-                    },
-                    {
                         requiresPermission: allow(Permission.ReadStockLocation),
                         id: 'stock-locations',
                         label: _('nav.stock-locations'),

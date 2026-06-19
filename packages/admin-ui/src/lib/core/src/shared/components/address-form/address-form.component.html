@@ -35,7 +35,15 @@
             </select>
         </vdr-form-field>
         <vdr-form-field [label]="'customer.phone-number' | translate">
-            <input formControlName="phoneNumber" type="text" />
+            <input
+                formControlName="phoneNumber"
+                type="tel"
+                inputmode="tel"
+                maxlength="16"
+                pattern="\+\d{10,15}"
+                placeholder="+79990000000"
+                (input)="normalizePhone('phoneNumber')"
+            />
         </vdr-form-field>
         <section
             formGroupName="customFields"

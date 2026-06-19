@@ -46,12 +46,14 @@ export class LocaleDatePipe extends LocaleBasePipe implements PipeTransform {
                     year: 'numeric',
                     day: 'numeric',
                     hour: 'numeric',
+                    hour12: false,
                     minute: 'numeric',
                     second: 'numeric',
                 };
             case 'mediumTime':
                 return {
                     hour: 'numeric',
+                    hour12: false,
                     minute: 'numeric',
                     second: 'numeric',
                 };
@@ -73,7 +75,17 @@ export class LocaleDatePipe extends LocaleBasePipe implements PipeTransform {
                     month: 'numeric',
                     year: '2-digit',
                     hour: 'numeric',
+                    hour12: false,
                     minute: 'numeric',
+                };
+            case 'numericDateTime':
+                return {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    hour12: false,
+                    minute: '2-digit',
                 };
             default:
                 return;

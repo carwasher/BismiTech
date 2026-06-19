@@ -38,7 +38,16 @@
                         <input id="emailAddress" type="text" formControlName="emailAddress" />
                     </vdr-form-field>
                     <vdr-form-field [label]="'customer.phone-number' | translate" for="phoneNumber">
-                        <input id="phoneNumber" type="text" formControlName="phoneNumber" />
+                        <input
+                            id="phoneNumber"
+                            type="tel"
+                            inputmode="tel"
+                            maxlength="16"
+                            pattern="\+\d{10,15}"
+                            placeholder="+79990000000"
+                            formControlName="phoneNumber"
+                            (input)="normalizeCustomerPhone()"
+                        />
                     </vdr-form-field>
                 </form>
             </clr-tab-content>

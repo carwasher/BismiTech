@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { LS_KEY_SHIPPING_TEST_ADDRESS } from '@/vdb/constants.js';
 import { api } from '@/vdb/graphql/api.js';
 import { graphql } from '@/vdb/graphql/graphql.js';
+import { normalizePhone } from '@/vdb/lib/phone.js';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
@@ -244,7 +245,11 @@ export function TestAddressForm({ onAddressChange }: Readonly<TestAddressFormPro
                                     <Input
                                         {...field}
                                         value={field.value || ''}
-                                        placeholder="+1 (555) 123-4567"
+                                        inputMode="tel"
+                                        maxLength={16}
+                                        pattern="^\+\d{10,15}$"
+                                        placeholder="+79990000000"
+                                        onChange={event => field.onChange(normalizePhone(event.target.value))}
                                     />
                                 )}
                             />

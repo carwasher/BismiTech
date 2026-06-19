@@ -1,0 +1,21 @@
+<mjml>
+  <mj-body background-color="#f4f6f3">
+    <mj-section background-color="#ffffff">
+      <mj-column>
+        <mj-text font-size="22px" font-weight="700">Заказ #{{ order.code }}: {{ transitionLabel }}</mj-text>
+        <mj-text>Инициатор: {{ actorIdentifier }}</mj-text>
+        <mj-text>Статус Vendure: {{ fromState }} -> {{ toState }}</mj-text>
+        <mj-text>Операционный статус: {{ order.customFields.operationalStatus }}</mj-text>
+        {{#if cancellationReason}}
+        <mj-text>Причина отмены: {{ cancellationReason }}</mj-text>
+        {{/if}}
+        <mj-text>Клиент: {{ order.customer.firstName }} {{ order.customer.lastName }}</mj-text>
+        <mj-text>Сумма: {{ formatMoney order.totalWithTax order.currencyCode 'ru' }}</mj-text>
+        <mj-text>Компания: {{ order.customFields.company }}</mj-text>
+        <mj-text>Дата доставки: {{ order.customFields.deliveryDate }}</mj-text>
+        <mj-text>Интервал: {{ order.customFields.deliveryInterval }}</mj-text>
+        <mj-text>Комментарий: {{ order.customFields.customerComment }}</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

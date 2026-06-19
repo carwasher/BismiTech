@@ -2,6 +2,7 @@ import { LS_KEY_USER_SETTINGS } from '@/vdb/constants.js';
 import { QueryClient, useMutation, useQuery } from '@tanstack/react-query';
 import { ColumnFiltersState } from '@tanstack/react-table';
 import React, { createContext, useEffect, useRef, useState } from 'react';
+import { uiConfig } from 'virtual:vendure-ui-config';
 import { api } from '../graphql/api.js';
 import {
     getSettingsStoreValueDocument,
@@ -31,9 +32,9 @@ export interface UserSettings {
 }
 
 const defaultSettings: UserSettings = {
-    displayLanguage: 'en',
-    displayLocale: undefined,
-    contentLanguage: 'en',
+    displayLanguage: uiConfig.i18n.defaultLanguage,
+    displayLocale: uiConfig.i18n.defaultLocale,
+    contentLanguage: uiConfig.i18n.defaultLanguage,
     theme: 'system',
     displayUiExtensionPoints: false,
     mainNavExpanded: true,
@@ -42,6 +43,24 @@ const defaultSettings: UserSettings = {
     hasSeenOnboarding: false,
     tableSettings: {},
 };
+
+function normalizeSettings(settings: Partial<UserSettings>): UserSettings {
+    const displayLanguage = uiConfig.i18n.availableLanguages.includes(settings.displayLanguage as any)
+        ? settings.displayLanguage
+        : uiConfig.i18n.defaultLanguage;
+    const displayLocale =
+        settings.displayLocale && uiConfig.i18n.availableLocales.includes(settings.displayLocale)
+            ? settings.displayLocale
+            : uiConfig.i18n.defaultLocale;
+
+    return {
+        ...defaultSettings,
+        ...settings,
+        displayLanguage,
+        displayLocale,
+        contentLanguage: settings.contentLanguage ?? uiConfig.i18n.defaultLanguage,
+    };
+}
 
 export interface UserSettingsContextType {
     /**
@@ -83,7 +102,7 @@ export const UserSettingsProvider: React.FC<UserSettingsProviderProps> = ({ quer
         try {
             const storedSettings = localStorage.getItem(LS_KEY_USER_SETTINGS);
             if (storedSettings) {
-                return { ...defaultSettings, ...JSON.parse(storedSettings) };
+                return normalizeSettings(JSON.parse(storedSettings));
             }
         } catch (e) {
             console.error('Failed to load user settings from localStorage', e);
@@ -146,7 +165,7 @@ export const UserSettingsProvider: React.FC<UserSettingsProviderProps> = ({ quer
                     serverSettingsResponse?.getSettingsStoreValue as UserSettings | null;
                 if (serverSettingsData) {
                     // Server has settings, use them
-                    const mergedSettings = { ...defaultSettings, ...serverSettingsData };
+                    const mergedSettings = normalizeSettings(serverSettingsData);
                     setSettings(mergedSettings);
                     setServerSettings(mergedSettings);
                     setIsReady(true);

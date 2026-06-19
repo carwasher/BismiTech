@@ -94,7 +94,7 @@ export class OrderEditorComponent
         province: new FormControl(''),
         postalCode: new FormControl(''),
         countryCode: new FormControl(''),
-        phoneNumber: new FormControl(''),
+        phoneNumber: new FormControl('', Validators.pattern(/^\+\d{10,15}$/)),
     });
     billingAddressForm = new FormGroup({
         fullName: new FormControl(''),
@@ -105,7 +105,7 @@ export class OrderEditorComponent
         province: new FormControl(''),
         postalCode: new FormControl(''),
         countryCode: new FormControl(''),
-        phoneNumber: new FormControl(''),
+        phoneNumber: new FormControl('', Validators.pattern(/^\+\d{10,15}$/)),
     });
     note = '';
     recalculateShipping = true;
@@ -141,11 +141,19 @@ export class OrderEditorComponent
             }
             this.surchargeForm.reset();
             for (const [name, control] of Object.entries(this.shippingAddressForm.controls)) {
-                control.setValue(order.shippingAddress?.[name]);
+                control.setValue(
+                    name === 'phoneNumber'
+                        ? this.normalizePhone(order.shippingAddress?.phoneNumber)
+                        : order.shippingAddress?.[name],
+                );
             }
             this.addAddressCustomFieldsFormGroup(this.shippingAddressForm, order.shippingAddress);
             for (const [name, control] of Object.entries(this.billingAddressForm.controls)) {
-                control.setValue(order.billingAddress?.[name]);
+                control.setValue(
+                    name === 'phoneNumber'
+                        ? this.normalizePhone(order.billingAddress?.phoneNumber)
+                        : order.billingAddress?.[name],
+                );
             }
             this.addAddressCustomFieldsFormGroup(this.billingAddressForm, order.billingAddress);
             this.orderLineCustomFieldsFormArray = new UntypedFormArray([]);
@@ -453,6 +461,24 @@ export class OrderEditorComponent
         this.modifyOrderInput.surcharges?.splice(index, 1);
     }
 
+    private normalizeAddressPhone<T extends { phoneNumber?: string | null }>(address: T): T {
+        return {
+            ...address,
+            phoneNumber: this.normalizePhone(address.phoneNumber),
+        };
+    }
+
+    private normalizePhone(value: string | null | undefined) {
+        let digits = String(value ?? '').replace(/\D/g, '');
+        if (!digits) {
+            return String(value ?? '').trim().startsWith('+') ? '+' : '';
+        }
+        if (digits.startsWith('8')) {
+            digits = `7${digits.slice(1)}`;
+        }
+        return `+${digits.slice(0, 15)}`;
+    }
+
     previewAndModify(order: OrderDetailFragment) {
         const modifyOrderInput: ModifyOrderData = {
             ...this.modifyOrderInput,
@@ -462,9 +488,11 @@ export class OrderEditorComponent
         };
         const input: ModifyOrderInput = {
             ...modifyOrderInput,
-            ...(this.billingAddressForm.dirty ? { updateBillingAddress: this.billingAddressForm.value } : {}),
+            ...(this.billingAddressForm.dirty
+                ? { updateBillingAddress: this.normalizeAddressPhone(this.billingAddressForm.value) }
+                : {}),
             ...(this.shippingAddressForm.dirty
-                ? { updateShippingAddress: this.shippingAddressForm.value }
+                ? { updateShippingAddress: this.normalizeAddressPhone(this.shippingAddressForm.value) }
                 : {}),
             dryRun: true,
             couponCodes: this.couponCodesControl.dirty ? this.couponCodesControl.value : undefined,

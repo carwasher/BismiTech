@@ -24,7 +24,7 @@
     </vdr-dt2-column>
     <vdr-dt2-column [heading]="'order.placed-at' | translate" id="placed-at">
         <ng-template let-order="item">
-            {{ order.orderPlacedAt | timeAgo }}
+            {{ order.orderPlacedAt | localeDate : 'numericDateTime' }}
         </ng-template>
     </vdr-dt2-column>
 </vdr-data-table-2>

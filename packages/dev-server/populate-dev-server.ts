@@ -1,6 +1,17 @@
 // eslint-disable-next-line @typescript-eslint/triple-slash-reference
 /// <reference path="../core/typings.d.ts" />
-import { bootstrap, defaultConfig, JobQueueService, Logger, mergeConfig } from '@vendure/core';
+import {
+    bootstrap,
+    Channel,
+    defaultConfig,
+    JobQueueService,
+    Logger,
+    mergeConfig,
+    PaymentMethod,
+    ProductVariantPrice,
+    TransactionalConnection,
+} from '@vendure/core';
+import { CurrencyCode } from '@vendure/common/lib/generated-types';
 import { populate } from '@vendure/core/cli';
 import { clearAllTables, populateCustomers } from '@vendure/testing';
 import path from 'path';
@@ -26,7 +37,6 @@ if (require.main === module) {
             importExportOptions: {
                 importAssetsDir: path.join(__dirname, '../core/mock-data/assets'),
             },
-            customFields: {},
         }),
     );
     clearAllTables(populateConfig, true)
@@ -38,10 +48,11 @@ if (require.main === module) {
                         return app;
                     }),
                 initialData,
-                path.join(__dirname, '../create/assets/products.csv'),
+                path.join(__dirname, '../core/mock-data/data-sources/products.csv'),
             ),
         )
         .then(async app => {
+            await useRussianCommerceDefaults(app);
             console.log('populating customers...');
             await populateCustomers(app, 10, message => Logger.error(message));
             return app.close();
@@ -53,4 +64,30 @@ if (require.main === module) {
                 process.exit(1);
             },
         );
+}
+
+async function useRussianCommerceDefaults(app: Awaited<ReturnType<typeof bootstrap>>) {
+    if (!app) {
+        return;
+    }
+    const connection = app.get(TransactionalConnection);
+    await connection.rawConnection.getRepository(Channel).update(
+        { code: '__default_channel__' },
+        {
+            defaultCurrencyCode: CurrencyCode.RUB,
+            availableCurrencyCodes: [CurrencyCode.RUB],
+        },
+    );
+    await connection.rawConnection
+        .createQueryBuilder()
+        .update(ProductVariantPrice)
+        .set({ currencyCode: CurrencyCode.RUB })
+        .execute();
+    await connection.rawConnection
+        .getRepository(PaymentMethod)
+        .createQueryBuilder()
+        .update()
+        .set({ code: 'invoice-payment' })
+        .where('code = :code', { code: 'оплата-по-счету' })
+        .execute();
 }
